@@ -73,6 +73,7 @@ impl OpenGlRenderer {
                 metallic_roughness_ao,
             },
             vertices: node.vertices.len(),
+            transform: node.transform,
         }
     }
 

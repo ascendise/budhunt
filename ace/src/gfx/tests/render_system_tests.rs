@@ -39,6 +39,7 @@ pub fn render_should_pass_objects_to_renderer_with_default_transform() {
         },
         vertices: 3,
         indices: 3,
+        transform: Transform::default(),
     };
     let expected_nodes = vec![expected_node];
     entities.create_entity(vec![Components::Model(expected_nodes.clone())]);
@@ -76,6 +77,7 @@ pub fn render_should_transform_models_with_specific_transform() {
         },
         vertices: 3,
         indices: 3,
+        transform: Transform::default(),
     };
     let expected_transform = Transform {
         position: vec3!(5.0),

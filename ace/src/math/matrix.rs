@@ -72,7 +72,7 @@ impl Matrix4 {
             - (self[3][0] * Self::determinant_3x3(sub_matrices[3]))
     }
 
-    pub fn determinant_3x3(mat: [[f32; 3]; 3]) -> f32 {
+    fn determinant_3x3(mat: [[f32; 3]; 3]) -> f32 {
         (mat[0][0] * mat[1][1] * mat[2][2])
             + (mat[0][1] * mat[1][2] * mat[2][0])
             + (mat[0][2] * mat[1][0] * mat[2][1])

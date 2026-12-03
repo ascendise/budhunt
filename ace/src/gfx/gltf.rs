@@ -16,7 +16,6 @@ pub fn load_mesh_from_glb(gltf_path: &std::path::Path) -> Result<(Mesh, MeshMeta
     let (document, buffers, images) = import_gltf(gltf_path)?;
     let (collider, points, nodes) = load_mesh_data(&document, &buffers, &images);
     let animations = load_animations(document, buffers);
-    println!("{animations:#?}");
     let mesh = Mesh { nodes, animations };
     let metainfo = MeshMeta { collider, points };
     Ok((mesh, metainfo))
@@ -56,7 +55,8 @@ fn load_mesh_data(
                 let mesh = load_collider(&mesh, buffers).expect("failed to load collider mesh");
                 collider = Some(mesh);
             } else {
-                let mesh_node = load_mesh(&mesh, buffers, images).expect("failed to load mesh");
+                let mesh_node = load_mesh(&mesh, node.transform(), buffers, images)
+                    .expect("failed to load mesh");
                 nodes.push(mesh_node);
             }
         } else {
@@ -106,6 +106,7 @@ fn load_point(node: &::gltf::Node<'_>) -> Option<math::Vec3> {
 
 fn load_mesh(
     mesh: &::gltf::Mesh,
+    transform: ::gltf::scene::Transform,
     buffers: &[::gltf::buffer::Data],
     images: &[::gltf::image::Data],
 ) -> Option<MeshNode> {
@@ -142,11 +143,20 @@ fn load_mesh(
         .expect("no metallic-roughness texture found")
         .texture();
     let metallic_roughness_ao = read_texture(images, metallic_roughness_ao);
+    let transform = transform.decomposed();
     let mesh = MeshNode {
         vertices,
         indices,
         albedo,
         metallic_roughness_ao,
+        transform: crate::x3d::Transform {
+            position: transform.0.into(),
+            rotation: math::rotation(&vec3!(
+                transform.1[0] / transform.1[3],
+                transform.1[1] / transform.1[3],
+                transform.1[2] / transform.1[3]
+            )),
+        },
     };
     Some(mesh)
 }

@@ -176,3 +176,45 @@ fn rotation_z(radians: f32) -> Matrix4 {
     ]
     .into()
 }
+
+pub struct Quat4 {
+    w: f32,
+    x: f32,
+    y: f32,
+    z: f32,
+}
+impl Quat4 {
+    pub fn new(w: f32, x: f32, y: f32, z: f32) -> Self {
+        Self { w, x, y, z }
+    }
+
+    pub fn rotation_matrix(&self) -> Matrix4 {
+        let quat = self.normalize();
+        [
+            [
+                quat.w.powi(2) + quat.x.powi(2) - quat.y.powi(2) - quat.z.powi(2),
+                2.0 * ((quat.x * quat.y) - (quat.w * quat.z)),
+                2.0 * ((quat.w * quat.y) + quat.x * quat.z),
+                0.0,
+            ],
+            [
+                2.0 * ((quat.x * quat.y) + (quat.w * quat.z)),
+                quat.w.powi(2) - quat.x.powi(2) + quat.y.powi(2) - quat.z.powi(2),
+                2.0 * ((quat.y * quat.z) - (quat.w * quat.x)),
+                0.0,
+            ],
+            [
+                2.0 * (quat.x * quat.z - (quat.w * quat.y)),
+                2.0 * ((quat.w * quat.z) + (quat.y * quat.z)),
+                quat.w.powi(2) - quat.x.powi(2) - quat.y.powi(2) + quat.z.powi(2),
+                0.0,
+            ],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+        .into()
+    }
+
+    fn normalize(&self) -> Self {
+        todo!()
+    }
+}

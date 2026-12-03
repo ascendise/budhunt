@@ -2,6 +2,7 @@ use crate::{vec2, vec4};
 use pretty_assertions::assert_eq;
 
 mod matrix4_tests;
+mod quat4_tests;
 mod vec2_tests;
 mod vec3_tests;
 mod vec4_tests;

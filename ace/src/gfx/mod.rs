@@ -221,6 +221,7 @@ pub struct ModelNode {
     pub material: Material,
     pub vertices: usize,
     pub indices: usize,
+    pub transform: Transform,
 }
 #[derive(PartialEq, Debug, Clone, Copy)]
 pub struct Material {
@@ -293,6 +294,7 @@ pub struct MeshNode {
     pub indices: Option<Vec<u32>>,
     pub albedo: Image,
     pub metallic_roughness_ao: Image,
+    pub transform: Transform,
 }
 
 #[derive(Debug, Clone)]
